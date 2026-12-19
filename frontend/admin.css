@@ -1,0 +1,176 @@
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes orbit-drift {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.03); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-orbit-slow {
+      animation: orbit-drift 42s linear infinite;
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marquee-scroll 14s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-orbit-slow { animation: none; }
+    }
+    .led-frame {
+      border-width: 1.5px;
+      border-style: solid;
+    }
+    .led-blue {
+      border-color: rgba(96, 165, 250, 0.72);
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.28), inset 0 0 12px rgba(59, 130, 246, 0.14);
+    }
+    .led-amber {
+      border-color: rgba(217, 119, 69, 0.72);
+      box-shadow: 0 0 14px rgba(217, 119, 69, 0.28), inset 0 0 12px rgba(217, 119, 69, 0.14);
+    }
+    .led-gold {
+      border-color: rgba(234, 200, 130, 0.70);
+      box-shadow: 0 0 14px rgba(234, 200, 130, 0.24), inset 0 0 12px rgba(234, 200, 130, 0.12);
+    }
+    .led-emerald {
+      border-color: rgba(110, 231, 183, 0.72);
+      box-shadow: 0 0 14px rgba(110, 231, 183, 0.26), inset 0 0 12px rgba(110, 231, 183, 0.14);
+    }
+    .led-neon-frame {
+      border-color: rgba(217, 119, 69, 0.78);
+      box-shadow: 0 0 18px rgba(217, 119, 69, 0.45), inset 0 0 28px rgba(217, 119, 69, 0.22);
+    }
+/* Premium neon finish for dispatch, inventory, and order panels */
+.history-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:8px 13px; border:1px solid rgba(255,138,61,.28); border-radius:8px; color:#f5f0e8; text-decoration:none; white-space:nowrap; box-shadow:0 0 12px rgba(255,138,61,.1); transition:color .16s ease,border-color .16s ease,box-shadow .16s ease; }
+.history-link:hover { border-color:rgba(255,138,61,.72); color:#ffe2c8; box-shadow:0 0 16px rgba(255,138,61,.28); }
+header > .admin-header-row { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:12px; }
+.admin-primary-nav { grid-column:2; display:flex; align-items:center; justify-content:center; gap:8px; width:510px; padding:6px; border:1px solid #332a24; border-radius:14px; background:#181512; box-shadow:0 0 14px rgba(255,138,61,.11); }
+.admin-primary-nav a { min-height:40px; display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border:1px solid transparent; border-radius:8px; color:#c2b6a8; text-decoration:none; white-space:nowrap; }
+.admin-bag-count { min-width:23px; height:23px; display:inline-grid; place-items:center; border-radius:50%; background:#eae0d0; color:#12100e; font:600 11px "Red Hat Mono",monospace; }
+.admin-primary-nav a:hover { color:#fff2e2; text-shadow:0 0 12px rgba(255,138,61,.5); }
+header > .admin-header-row > .history-link { grid-column:3; grid-row:1; justify-self:end; }
+:is(.admin-primary-nav a, header .history-link) { font-size:14px; }
+@media(max-width:850px) {
+  header > .admin-header-row { grid-template-columns:minmax(0,1fr) auto; }
+  .admin-primary-nav { grid-column:1/-1; grid-row:2; width:min(440px,100%); justify-self:center; }
+  header > .admin-header-row > .history-link { grid-column:2; grid-row:1; }
+}
+@media(max-width:430px) { .admin-primary-nav { gap:4px; } .admin-primary-nav a { padding-inline:10px; font-size:12px; } }
+footer.relative.z-10.bg-dark-surface-container-lowest > div { align-items:center!important; text-align:center; justify-content:center; }
+footer.relative.z-10.bg-dark-surface-container-lowest > div > div { justify-content:center; }
+:root { --neon-amber: #ff8a3d; --neon-mint: #57e6b2; --neon-blue: #69b9ff; }
+main#top > section article, #inventory-grid > .inv-card, .order-card, #delivery-restart-wrap, #orders-restart-wrap {
+  border-color: rgba(255, 138, 61, .3) !important;
+  background-image: linear-gradient(145deg, rgba(34, 27, 22, .72), rgba(13, 12, 11, .5));
+  box-shadow: 0 0 0 1px rgba(255, 138, 61, .05), 0 10px 28px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .035);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+main#top > section article:hover, #inventory-grid > .inv-card:hover, .order-card:hover {
+  border-color: rgba(255, 138, 61, .7) !important;
+  box-shadow: 0 0 20px rgba(255, 138, 61, .15), 0 14px 34px rgba(0, 0, 0, .35), inset 0 1px rgba(255, 255, 255, .06);
+  transform: translateY(-2px);
+}
+#inventory-grid .inv-card { border-radius: 12px; }
+#inventory-grid .inv-card .led-frame { box-shadow: 0 0 14px rgba(105, 185, 255, .12); }
+#inventory-grid .inv-minus, #inventory-grid .inv-plus, .orders-toggle-btn, .delivery-toggle-btn, .restart-preset-btn, #publish-inventory-btn, #publish-snack-btn, .mark-delivered-btn {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease, filter 160ms ease;
+}
+#inventory-grid .inv-minus:hover, #inventory-grid .inv-plus:hover, .orders-toggle-btn:hover, .delivery-toggle-btn:hover, .restart-preset-btn:hover, #publish-inventory-btn:hover, #publish-snack-btn:hover, .mark-delivered-btn:hover {
+  box-shadow: 0 0 14px rgba(255, 138, 61, .2);
+  filter: brightness(1.08);
+}
+#inventory-grid .inv-status-label.text-success { text-shadow: 0 0 12px rgba(87, 230, 178, .3); }
+#publish-inventory-btn { min-height: 34px; font-size: 11px; letter-spacing: .08em; }
+.delivery-box-disabled { opacity: .48; filter: grayscale(.55); pointer-events: none; }
+.admin-orders-list { display:grid; gap:14px; }
+.admin-order-card { display:flex; flex-direction:column; gap:14px; padding:18px; border:1px solid rgba(255,138,61,.32); border-radius:12px; background:linear-gradient(145deg,rgba(34,27,22,.88),rgba(13,12,11,.96)); box-shadow:0 8px 24px rgba(0,0,0,.24); }
+.admin-order-card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.1); }
+.admin-order-card-header > div { display:flex; flex-direction:column; gap:5px; }
+.admin-order-id { color:#ffe1bd; font:700 15px "Red Hat Mono",monospace; }
+.admin-order-date { color:#a99b8c; font-size:12px; }
+.admin-order-status { padding:6px 10px; border:1px solid rgba(255,190,111,.4); border-radius:999px; color:#ffd29e; font:600 10px "Red Hat Mono",monospace; text-transform:uppercase; white-space:nowrap; }
+.admin-order-status.is-delivered { border-color:rgba(87,230,178,.4); color:#aef3d6; }
+.admin-order-details { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px; }
+.admin-order-detail { display:flex; flex-direction:column; gap:4px; min-width:0; padding:9px 10px; border:1px solid rgba(255,255,255,.07); border-radius:8px; background:rgba(255,255,255,.025); }
+.admin-order-detail-label { color:#a99b8c; font:500 9px "Red Hat Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
+.admin-order-detail-value { overflow-wrap:anywhere; color:#f5f0e8; font-size:13px; font-weight:600; }
+.admin-order-items-heading { margin:0; color:#cbb9a5; font:600 10px "Red Hat Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
+.admin-order-items { display:grid; gap:7px; }
+.admin-order-item { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:14px; padding:9px 10px; border-radius:7px; background:rgba(255,255,255,.035); }
+.admin-order-item-name { color:#f5f0e8; font-weight:600; }
+.admin-order-item-qty { color:#b6a99a; font-size:12px; white-space:nowrap; }
+.admin-order-item-total { color:#ffe1bd; font:600 13px "Red Hat Mono",monospace; white-space:nowrap; }
+.admin-order-card-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,.1); }
+.admin-order-total { color:#ffe6c4; font:700 20px "Wix Madefor Display",sans-serif; }
+.mark-delivered-btn { padding:8px 12px; border:1px solid #d8c8b5; border-radius:7px; background:#eae0d0; color:#12100e; font:600 10px "Red Hat Mono",monospace; text-transform:uppercase; cursor:pointer; }
+.admin-orders-empty,.admin-order-empty-items { margin:0; color:#b6a99a; font-size:13px; }
+#admin-live-badge.text-success { text-shadow: 0 0 12px rgba(87, 230, 178, .38); }
+.led-color-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:58px; }
+.led-color-btn[aria-pressed="true"] { border-color:#f5f0e8; box-shadow:0 0 14px rgba(255,255,255,.28); }
+.led-color-swatch { width:20px; height:20px; border:1px solid rgba(255,255,255,.55); border-radius:50%; }
+#inventory-grid .inv-price-input,#inventory-grid .inv-val { min-height:34px; border:1px solid #554b42; border-radius:6px; background:#181512; color:#f5f0e8; padding:4px 8px; font:600 14px "Red Hat Mono",monospace; }
+#inventory-grid .inv-price-input { width:112px; text-align:right; }
+#inventory-grid .inv-val { width:68px; text-align:center; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--neon-amber); outline-offset: 3px; }
+header nav[aria-label="Primary"] { box-shadow: 0 0 14px rgba(255, 138, 61, .11); }
+header nav[aria-label="Primary"] > a[class*="border-b"] { box-shadow: 0 0 14px rgba(255, 138, 61, .25); }
+#inventory-grid .inv-card .inv-status-label { text-shadow: 0 0 9px rgba(87, 230, 178, .24); }
+@media (prefers-reduced-motion: reduce) { main#top > section article, #inventory-grid > .inv-card, .order-card, button { transition: none; } }
+
+/* Extend the neon glow to every label, value, heading, and control caption. */
+body {
+  text-shadow: 0 0 7px rgba(255, 164, 99, .2), 0 0 18px rgba(255, 112, 47, .12);
+}
+body :is(h1, h2, h3, h4, a, button, label, input, p, span, li, strong, small, summary) {
+  text-shadow: 0 0 7px rgba(255, 174, 112, .24), 0 0 17px rgba(255, 112, 47, .14);
+}
+body :is(h1, h2, h3, header, #admin-live-badge, #publish-inventory-btn, #publish-snack-btn) {
+  text-shadow: 0 0 8px rgba(255, 190, 132, .4), 0 0 22px rgba(255, 112, 47, .24);
+}
+.admin-auth-pending body { visibility:hidden; }
+body .material-symbols-outlined,
+body .material-symbols-rounded,
+body .material-symbols-sharp,
+body .material-icons { text-shadow: none; }
+#root > div:first-child {
+  position: relative;
+  isolation: isolate;
+}
+#root > div:first-child::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url('./brand-watermark.svg') center / auto min(92vh, 1000px) no-repeat;
+  filter: hue-rotate(var(--brand-hue, 0deg)) saturate(1.4);
+  opacity: .88;
+  transition: filter 120ms linear;
+}
+html, body, body * {
+  scrollbar-color: #ff8a3d #17120f;
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #17120f; border-left: 1px solid rgba(255, 138, 61, .16); }
+::-webkit-scrollbar-thumb {
+  border: 2px solid #17120f;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffc18a, #ff762e 48%, #b94a1e);
+  box-shadow: 0 0 7px rgba(255, 119, 46, .9), 0 0 15px rgba(255, 119, 46, .55);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffe0bd, #ff8a3d 48%, #d95620);
+  box-shadow: 0 0 10px rgba(255, 119, 46, 1), 0 0 20px rgba(255, 119, 46, .75);
+}

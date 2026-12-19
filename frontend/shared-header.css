@@ -1,0 +1,231 @@
+/* Keep the brand and four primary destinations consistent across every page. */
+body header .brand-wordmark small,
+body header > div > a:first-child > div:nth-child(2) > span:last-child {
+  display: none !important;
+}
+:is(.item-header, .history-header, .stock-page-header, body > div > header:has(nav[aria-label="Primary"])) {
+  position: sticky !important;
+  top: 0;
+  z-index: 30;
+  background: rgba(18, 16, 14, .97) !important;
+  border-bottom: 1px solid rgba(255, 138, 61, .2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .24), 0 1px 12px rgba(255, 138, 61, .06);
+  backdrop-filter: blur(12px);
+}
+
+:is(.admin-header-row, .cart-header-row, .history-header, .item-header, .stock-page-header > div:first-child, body > div > header:has(nav[aria-label="Primary"]) > div) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: center;
+  gap: 16px;
+}
+
+:is(.admin-header-row, .cart-header-row, .stock-page-header > div:first-child, body > div > header:has(nav[aria-label="Primary"]) > div) > a:first-child,
+:is(.history-header, .item-header) > .brand {
+  grid-column: 1;
+  justify-self: start;
+  color: #f5f0e8;
+  text-decoration: none;
+}
+
+:is(.admin-header-row, .cart-header-row) > nav[aria-label="Primary"],
+.stock-page-header nav[aria-label="Primary"],
+:is(.history-header, .item-header) > nav[aria-label="Primary navigation"],
+body > div > header:has(nav[aria-label="Primary"]) > div > nav[aria-label="Primary"] {
+  grid-column: 2;
+  justify-self: center;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, .6vw, 8px) !important;
+  width: min(510px, 100%) !important;
+  min-width: 0 !important;
+  padding: 6px !important;
+  border: 1px solid #332a24 !important;
+  border-radius: 14px !important;
+  background: #181512 !important;
+  box-shadow: 0 0 14px rgba(255, 138, 61, .11);
+}
+
+.stock-page-header .stock-search-toggle {
+  grid-column: 3;
+  justify-self: end;
+  color: #c2b6a8;
+}
+
+:is(.admin-primary-nav, .cart-primary-nav, .stock-primary-nav, .main-taskbar, .item-nav) > a,
+:is(.stock-primary-nav, body > div > header nav[aria-label="Primary"]) > button#bag-button {
+  min-height: 40px;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px clamp(6px, .9vw, 12px) !important;
+  border: 1px solid transparent;
+  border-radius: 8px !important;
+  color: #c2b6a8;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+:is(.admin-primary-nav, .cart-primary-nav, .stock-primary-nav, .main-taskbar, .item-nav) > a:hover,
+:is(.stock-primary-nav, body > div > header nav[aria-label="Primary"]) > button#bag-button:hover {
+  color: #fff1df;
+}
+
+:is(.admin-primary-nav, .cart-primary-nav, .stock-primary-nav, .main-taskbar, .item-nav) > a[aria-current="page"],
+:is(.admin-primary-nav, .cart-primary-nav, .stock-primary-nav, .main-taskbar, .item-nav) > a.active,
+:is(.stock-primary-nav, body > div > header nav[aria-label="Primary"]) > a[class*="border-b"] {
+  border-color: #eae0d0 !important;
+  background: #eae0d0 !important;
+  color: #12100e !important;
+  box-shadow: 0 0 14px rgba(255, 138, 61, .2);
+}
+
+:is(.brand-mark, .item-header .brand-mark, .history-header .brand-mark) {
+  width: 40px !important;
+  height: 40px !important;
+  font-size: 24px;
+}
+
+:is(.admin-header-row, .cart-header-row, .stock-page-header > div:first-child, body > div > header:has(nav[aria-label="Primary"]) > div) > a:first-child > div:first-child {
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px;
+}
+
+:is(.admin-header-row, .cart-header-row, .stock-page-header > div:first-child, body > div > header:has(nav[aria-label="Primary"]) > div) > a:first-child > div:nth-child(2) > div:first-child > span:first-child,
+:is(.item-header, .history-header) .brand-wordmark strong {
+  font-size: 24px !important;
+}
+
+:is(.admin-header-row, .cart-header-row, .stock-page-header > div:first-child, body > div > header:has(nav[aria-label="Primary"]) > div) > a:first-child > div:nth-child(2) > div:first-child > span:nth-child(2) {
+  font-size: 18px !important;
+}
+
+:is(.brand-wordmark, .item-header .brand-wordmark, .history-header .brand-wordmark) {
+  font-size: 20px !important;
+}
+
+:is(.brand-wordmark small, .item-header .brand-wordmark small, .history-header .brand-wordmark small) {
+  font-size: 9px !important;
+}
+
+@media (max-width: 767px) {
+  :is(.admin-header-row, .cart-header-row, .history-header, .item-header, .stock-page-header > div:first-child, body > div > header:has(nav[aria-label="Primary"]) > div) {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    height: auto !important;
+    min-height: 0;
+    padding: 10px 12px !important;
+  }
+
+  :is(.admin-header-row, .cart-header-row, .history-header, .item-header, .stock-page-header > div:first-child, body > div > header:has(nav[aria-label="Primary"]) > div) > a:first-child,
+  :is(.history-header, .item-header) > .brand {
+    order: 1;
+    gap: 8px;
+  }
+
+  :is(.admin-header-row, .cart-header-row, .stock-page-header > div:first-child, body > div > header:has(nav[aria-label="Primary"]) > div) > nav[aria-label="Primary"],
+  :is(.history-header, .item-header) > nav[aria-label="Primary navigation"] {
+    order: 2;
+    flex: 0 0 100%;
+    width: 100% !important;
+    min-width: 0 !important;
+    justify-content: center;
+  }
+
+  .stock-page-header .stock-search-toggle {
+    order: 1;
+    margin-left: auto;
+  }
+
+  :is(.admin-primary-nav, .cart-primary-nav, .stock-primary-nav, .main-taskbar, .item-nav) > a,
+  :is(.stock-primary-nav, body > div > header nav[aria-label="Primary"]) > button#bag-button {
+    flex: 1 1 0;
+    padding-inline: 4px !important;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  :is(.brand-wordmark small, .item-header .brand-wordmark small, .history-header .brand-wordmark small) { display: none; }
+  :is(.brand-mark, .item-header .brand-mark, .history-header .brand-mark) { width: 36px !important; height: 36px !important; font-size: 21px; }
+  :is(.admin-header-row, .cart-header-row, .stock-page-header > div:first-child, body > div > header:has(nav[aria-label="Primary"]) > div) > a:first-child > div:first-child { width: 36px !important; height: 36px !important; flex-basis: 36px; }
+}
+
+/* Match the compact MUNCHBOX, settings, and date footer on every page. */
+:is(.history-footer, .item-footer, #root > div > footer, .stock-scroll-content > footer) {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 10px clamp(12px, 4vw, 40px) !important;
+  border-top: 1px solid rgba(255, 138, 61, .19);
+  background: rgba(14, 12, 10, .92) !important;
+  color: #b2a496;
+  font-size: 12px;
+}
+
+:is(.history-footer, .item-footer, #root > div > footer, .stock-scroll-content > footer) > div {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 12px;
+  color: #eac9a8;
+}
+
+:is(#root > div > footer, .stock-scroll-content > footer) > div {
+  justify-content: space-between;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 10px clamp(12px, 4vw, 40px) !important;
+}
+
+:is(.footer-brand, .history-footer > div > span, #root > div > footer > div > div > span) {
+  color: #eac9a8;
+  font: 500 10px "Red Hat Mono", monospace;
+  letter-spacing: .14em;
+}
+
+:is(.history-footer time, .item-footer time, #root > div > footer #footer-datetime, .stock-scroll-content > footer #footer-datetime) {
+  color: #b2a496;
+  font: 400 12px "Instrument Sans", sans-serif;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.history-footer a, .item-footer .settings-link, #root > div > footer a, .stock-scroll-content > footer a) {
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #c7b9a8;
+  text-decoration: none;
+}
+
+.history-footer .admin-settings-icon { transition: transform 220ms ease; }
+.item-header > .brand { width: max-content; max-width: 100%; min-width: 0; gap: 12px; }
+@media (max-width: 767px) { .item-header > .brand { align-self: center; } }
+
+:is(.history-footer a, .item-footer .settings-link, #root > div > footer a, .stock-scroll-content > footer a):hover {
+  color: #ff8a3d;
+  box-shadow: 0 0 12px rgba(255, 138, 61, .25);
+}
+
+#root > div > footer button.settings-link {
+  width:28px; height:28px; display:inline-grid; place-items:center; border:0; border-radius:50%; background:transparent; color:#c7b9a8; cursor:pointer;
+}
+#root > div > footer button.settings-link:hover { color:#ff8a3d; box-shadow:0 0 12px rgba(255,138,61,.25); }
+
+@media (max-width: 420px) {
+  :is(.history-footer, .item-footer, #root > div > footer, .stock-scroll-content > footer) { gap: 8px; padding-inline: 12px !important; }
+  :is(.history-footer time, .item-footer time, #root > div > footer #footer-datetime, .stock-scroll-content > footer #footer-datetime) { font-size: 11px; }
+}

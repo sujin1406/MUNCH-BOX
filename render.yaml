@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: munchbox
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node backend/server.mjs
+    healthCheckPath: /api/store-settings
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_DB_CA
+        value: backend/supabase/prod-ca-2021.crt
+      - key: SUPABASE_DB_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
