@@ -3,7 +3,7 @@ services:
     name: munchbox
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: node backend/server.mjs
     healthCheckPath: /api/store-settings
     envVars:
