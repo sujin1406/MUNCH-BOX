@@ -65,7 +65,10 @@ async function syncBeforePage(path) {
   if (path === '/cart.html' && extra.profile) {
     let previous = {};
     try { previous = JSON.parse(localStorage.getItem('munchboxDeliveryDetails') || '{}'); } catch {}
-    save('munchboxDeliveryDetails', { ...previous, ...extra.profile });
+    const savedName = Object.prototype.hasOwnProperty.call(previous, 'customerName')
+      ? previous.customerName
+      : extra.profile.customerName;
+    save('munchboxDeliveryDetails', { ...previous, ...extra.profile, customerName: savedName || '' });
   }
   if (path === '/history.html') save('munchboxOrderHistory', extra.orders || []);
 }
@@ -306,17 +309,27 @@ function bindAdminLiveUpdates() {
 
 function bindAdminWrites() {
   let settingsTimer;
+  const liveAlert = document.getElementById('admin-live-alert');
+  const reportAdminWriteError = (message) => {
+    if (!liveAlert) return;
+    liveAlert.textContent = message;
+    liveAlert.hidden = false;
+  };
   const publishSettings = () => {
     clearTimeout(settingsTimer);
     settingsTimer = setTimeout(async () => {
       let settings = {};
       try { settings = JSON.parse(localStorage.getItem('munchboxAdminState') || '{}'); } catch {}
       try {
-        await fetch('/api/admin/settings', {
+        const response = await fetch('/api/admin/settings', {
           method: 'PUT', credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(settings),
         });
-      } catch (error) { console.error('Could not save admin settings:', error); }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.message || 'Admin settings could not be saved.');
+      } catch (error) {
+        reportAdminWriteError(`Could not save admin settings: ${error.message}`);
+      }
     }, 150);
   };
 
@@ -339,13 +352,31 @@ function bindAdminWrites() {
     }, 0);
 
     const deliveredButton = event.target.closest('.mark-delivered-btn');
-    if (deliveredButton) setTimeout(async () => {
-      try {
-        await fetch('/api/admin/orders/' + encodeURIComponent(deliveredButton.dataset.orderId) + '/delivered', {
-          method: 'POST', credentials: 'same-origin',
-        });
-      } catch (error) { console.error('Could not update order status:', error); }
-    }, 0);
+    if (deliveredButton) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      deliveredButton.disabled = true;
+      setTimeout(async () => {
+        try {
+          let orders = [];
+          try { orders = JSON.parse(localStorage.getItem('munchboxOrderHistory') || '[]'); } catch {}
+          if (!Array.isArray(orders)) orders = [];
+          const order = orders.find((entry) => entry.id === deliveredButton.dataset.orderId);
+          if (!order) throw new Error('Refresh the admin page and try again.');
+          const response = await fetch('/api/admin/orders/' + encodeURIComponent(deliveredButton.dataset.orderId) + '/delivered', {
+            method: 'POST', credentials: 'same-origin',
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.message || 'Order status could not be updated.');
+          order.status = 'Delivered';
+          order.deliveredAt = new Date().toISOString();
+          saveAdminOrders(orders);
+        } catch (error) {
+          deliveredButton.disabled = false;
+          reportAdminWriteError(`Could not update order status: ${error.message}`);
+        }
+      }, 0);
+    }
   }, true);
 
   document.addEventListener('input', (event) => {

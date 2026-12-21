@@ -1,5 +1,4 @@
 (function hydrateBagFromStorage() {
-  if (localStorage.getItem('munchboxCart') === null) return;
   var bag;
   var published = [];
   var metadata = {};
@@ -475,7 +474,11 @@
       }
       renderFloorOptions();
       syncDropPointUI(false);
-      if (customerNameInput) customerNameInput.addEventListener('input', recalc);
+      if (customerNameInput) customerNameInput.addEventListener('input', function () {
+        savedDeliveryDetails.customerName = customerNameInput.value.trim();
+        try { localStorage.setItem('munchboxDeliveryDetails', JSON.stringify(savedDeliveryDetails)); } catch (e) {}
+        recalc();
+      });
       recalc();
       document.querySelectorAll('.admin-settings-btn').forEach(function (btn) {
         btn.addEventListener('click', function (e) {

@@ -60,7 +60,7 @@ export default function CartPage() {
 
 <section id="bag-items-section" aria-label="Bag items" className="flex flex-col gap-gutter-md transition-opacity duration-state-change ease-state-change">
 
-<article data-price="20" data-stock="6" className="cart-item led-frame led-blue bg-dark-surface-container-lowest rounded-sm p-gutter-md flex flex-col gap-gutter-md">
+<article hidden={true} data-price="20" data-stock="6" className="cart-item led-frame led-blue bg-dark-surface-container-lowest rounded-sm p-gutter-md flex flex-col gap-gutter-md">
 <div className="flex items-center gap-gutter-md">
 <div className="led-frame led-blue w-20 h-20 shrink-0 rounded-md overflow-hidden bg-dark-surface-container p-gutter-xs">
 <img src="/data/embedded-299fc4ba174a7a3de9df.png" alt="Masala Crunch Sev" className="adaptive-led-img w-full h-full object-cover rounded-sm" />
@@ -87,10 +87,10 @@ export default function CartPage() {
 </div>
 </article>
 
-<article data-price="30" data-stock="3" className="cart-item led-frame led-gold bg-dark-surface-container-lowest rounded-sm p-gutter-md flex flex-col gap-gutter-md">
+<article hidden={true} data-price="30" data-stock="3" className="cart-item led-frame led-gold bg-dark-surface-container-lowest rounded-sm p-gutter-md flex flex-col gap-gutter-md">
 <div className="flex items-center gap-gutter-md">
 <div className="led-frame led-gold w-20 h-20 shrink-0 rounded-md overflow-hidden bg-dark-surface-container p-gutter-xs">
-<img src="https://lh3.googleusercontent.com/aida/ALJJyrCKXlMMwo0lUC06s-Ona-NqXljM5Z_YHdEoUAdG1S3L8dccMKxykPkyUtxTyl1woNBy6YHNMwXsvtHB0rQMe4VUbfqCMScGK4D0kNNCBqsaTRsBO-ov42uiqmfcyf8WYqUrW9mvw1cIFkve6vTBE9NVNQU-Ct12NhWUIdNoh9CQitN_dMvjrlJohwOr_j60Pcta4GDAWFciq8etYzCV51afvORuBa2hBxM7ZBRRRyiPAlHAOlMkiEG4D-5osHEj" alt="Butter Cream Wafers" className="adaptive-led-img w-full h-full object-cover rounded-sm" />
+<span className="material-symbols-outlined text-dark-primary">inventory_2</span>
 </div>
 <div className="flex-1 flex flex-col gap-gutter-xs min-w-0">
 <span data-design-text-token="label-sm" className="font-label text-label-sm uppercase text-dark-on-surface-variant tabular-nums">AVAILABLE - 3</span>

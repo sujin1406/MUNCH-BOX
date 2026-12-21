@@ -484,6 +484,6 @@ const server = createServer(async function (request, response) {
   await serveFile(request, response, pathname);
 });
 
-server.listen(port, '127.0.0.1', function () {
-  console.log(`MUNCHBOX running at http://127.0.0.1:${port}`);
+server.listen(port, '0.0.0.0', function () {
+  console.log(`MUNCHBOX listening on port ${port}`);
 });
